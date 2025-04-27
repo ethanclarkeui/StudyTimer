@@ -10,9 +10,10 @@ StudyTimer
 - 纯 CLI，无需运行服务
 
 快速开始
-- 安装：无需安装，直接使用 `python3` 运行
-- 运行：`python3 -m studytimer start --tag math --minutes 25`
-- 查看统计：`python3 -m studytimer report --today`
+- 依赖：Python 3.9+
+- 运行：`python3 -m studytimer start study --tag math --minutes 25`
+- 结束：`python3 -m studytimer end`
+- 统计：`python3 -m studytimer report --today --week`
 
 目录结构
 - studytimer/__init__.py
@@ -23,4 +24,3 @@ StudyTimer
 
 注意
 - 该项目为个人练习性质，未做严格的异常处理与跨平台适配。
-
