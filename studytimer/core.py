@@ -22,6 +22,7 @@ class Session:
 
 
 def iso_now() -> str:
+    # keep seconds precision for readability in logs
     return datetime.now().isoformat(timespec="seconds")
 
 
@@ -52,4 +53,3 @@ def summarize_week(sessions: List[Session], dt: datetime) -> Dict[str, float]:
         if start <= st < end:
             total[s.kind] += s.duration_minutes()
     return total
-
