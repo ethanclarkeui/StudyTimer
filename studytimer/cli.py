@@ -49,6 +49,12 @@ def build_parser():
     p_start.add_argument("--tag", dest="tag")
     p_start.add_argument("--minutes", type=int)
 
+    # alias for convenience
+    for alias in ("study", "break"):
+        pa = sp.add_parser(alias, help=f"shortcut for start {alias}")
+        pa.add_argument("--tag")
+        pa.add_argument("--minutes", type=int)
+
     sp.add_parser("end", help="end the latest active session")
 
     p_report = sp.add_parser("report", help="show reports")
@@ -66,6 +72,11 @@ def main():
         print(f"started {s.kind} id={s.id} tag={s.tag} at {s.start}")
         if s.end:
             print(f"auto-ended at {s.end}")
+    elif args.cmd in ("study", "break"):
+        s = start(args.cmd, getattr(args, "tag", None), getattr(args, "minutes", None))
+        print(f"started {s.kind} id={s.id} tag={s.tag} at {s.start}")
+        if s.end:
+            print(f"auto-ended at {s.end}")
     elif args.cmd == "end":
         s = end()
         print(f"ended id={s.id} at {s.end}")
@@ -75,4 +86,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
