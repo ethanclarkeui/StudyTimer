@@ -9,7 +9,9 @@ from .core import Session
 
 
 def data_path() -> str:
-    base = os.environ.get("STUDYTIMER_HOME") or os.path.expanduser("~/.studytimer")
+    base = os.environ.get("STUDYTIMER_HOME") or os.path.join(
+        os.getcwd(), ".studytimer"
+    )
     os.makedirs(base, exist_ok=True)
     return os.path.join(base, "sessions.json")
 
@@ -34,4 +36,3 @@ def save_sessions(items: List[Session]) -> None:
 
 def new_session_id() -> str:
     return uuid.uuid4().hex[:10]
-
