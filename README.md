@@ -22,5 +22,10 @@ StudyTimer
 - studytimer/storage.py
 - tests/test_basic.py
 
+使用示例
+- 开始学习：`python3 -m studytimer study --tag algo --minutes 30`
+- 结束当前：`python3 -m studytimer end`
+- 查看今日与本周：`python3 -m studytimer report --today --week`
+
 注意
 - 该项目为个人练习性质，未做严格的异常处理与跨平台适配。
