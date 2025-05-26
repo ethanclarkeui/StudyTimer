@@ -35,6 +35,18 @@ def report(today: bool, week: bool):
     if today:
         t = summarize_day(sessions, now)
         print(f"today study={t['study']}m break={t['break']}m")
+        # list tags summary (rough)
+        by_tag = {}
+        for s in sessions:
+            if not s.end:
+                continue
+            if s.start[:10] == now.date().isoformat():
+                key = s.tag or "_untagged"
+                by_tag[key] = by_tag.get(key, 0.0) + s.duration_minutes()
+        if by_tag:
+            print("tags:")
+            for k, v in sorted(by_tag.items()):
+                print(f"  {k}: {v}m")
     if week:
         w = summarize_week(sessions, now)
         print(f"week study={w['study']}m break={w['break']}m")
