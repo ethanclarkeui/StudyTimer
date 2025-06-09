@@ -29,3 +29,7 @@ StudyTimer
 
 注意
 - 该项目为个人练习性质，未做严格的异常处理与跨平台适配。
+
+小贴士
+- 用 `STUDYTIMER_HOME` 环境变量自定义数据目录
+- 在仓库本地默认写入 `.studytimer/sessions.json`
